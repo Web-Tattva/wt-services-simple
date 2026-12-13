@@ -1,0 +1,6 @@
+[
+  { "icon": "phone-call", "title": "Call or book online", "description": "Tell us the problem on a call, WhatsApp or the quote form. Photos help." },
+  { "icon": "calculator", "title": "Get an upfront price", "description": "See an instant estimate here, then a fixed quote on site before any work starts." },
+  { "icon": "wrench", "title": "We fix it, neatly", "description": "A verified plumber arrives on time with tools and common parts, and cleans up after." },
+  { "icon": "circle-check", "title": "Pay when you are happy", "description": "Pay by UPI, card or cash after the job. Every repair carries a 90-day warranty." }
+]

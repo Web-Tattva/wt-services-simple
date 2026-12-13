@@ -12,6 +12,7 @@ import { z } from "zod";
 
 import { ICON_NAMES } from "@/components/primitives/icon-names";
 import { BUSINESS_CATEGORIES } from "@/lib/seo/categories";
+import { COLOR_PRESET_NAMES } from "@/theme/presets";
 
 /* -------------------------------------------------------------------------- */
 /* Building blocks                                                            */
@@ -200,35 +201,156 @@ const uiSchema = z.strictObject({
     message: text,
     cta: text,
   }),
+  estimate: z.strictObject({
+    service: text,
+    quantity: text,
+    decrease: text,
+    increase: text,
+    urgency: text,
+    property: text,
+    addOns: text,
+    result: text,
+    /** {amount} = formatted visit charge. */
+    visitCharge: text,
+    note: text,
+    book: text,
+  }),
+  slider: z.strictObject({
+    /** aria-label of the range input. */
+    label: text,
+    before: text,
+    after: text,
+  }),
+  projects: z.strictObject({
+    duration: text,
+    cost: text,
+    location: text,
+    service: text,
+  }),
+  reviews: z.strictObject({
+    average: text,
+    /** {count} */
+    basedOn: text,
+    /** {count} */
+    starRow: text,
+    service: text,
+  }),
+  areas: z.strictObject({
+    responseTime: text,
+    pincode: text,
+    /** {area} */
+    viewArea: text,
+    mapTitle: text,
+    youAreHere: text,
+  }),
+  quote: z.strictObject({
+    steps: z.array(text).length(4),
+    /** {current} {total} */
+    stepOf: text,
+    next: text,
+    back: text,
+    submit: text,
+    submitting: text,
+    edit: text,
+    labels: z.strictObject({
+      area: text,
+      address: text,
+      date: text,
+      timeSlot: text,
+      notes: text,
+    }),
+    placeholders: z.strictObject({
+      address: z.string(),
+      notes: z.string(),
+    }),
+    selectArea: text,
+    timeSlots: z.array(text).min(1),
+    reviewTitle: text,
+    estimateTitle: text,
+    successTitle: text,
+    /** {reference} {name} */
+    successMessage: text,
+    referenceLabel: text,
+    startOver: text,
+  }),
+});
+
+/* Section keys. Each page lists the sections it renders, in order, in site.json
+ * (pages.<page>.sections). Shared sections can appear on any page; page sections only
+ * on their own page. See src/components/sections/registry.tsx. */
+export const SHARED_SECTION_KEYS = [
+  "trustBadges",
+  "services",
+  "process",
+  "estimate",
+  "beforeAfter",
+  "stats",
+  "reviews",
+  "serviceAreas",
+  "faq",
+  "team",
+  "cta",
+] as const;
+export type SharedSectionKey = (typeof SHARED_SECTION_KEYS)[number];
+
+export const PAGE_SECTION_KEYS = {
+  home: ["hero"],
+  about: ["story", "values"],
+  services: [],
+  serviceDetail: ["detail", "areaLinks"],
+  areas: ["areaIndex"],
+  areaDetail: ["areaIntro", "areaServices", "nearbyAreas"],
+  serviceArea: ["serviceAreaIntro", "nearbyAreas"],
+  projects: ["projectGrid"],
+  reviews: ["reviewSummary", "reviewList"],
+  faq: ["faqList"],
+  quote: ["quoteForm"],
+  contact: ["contactMain", "map"],
+} as const satisfies Record<string, readonly string[]>;
+export type PageSectionsKey = keyof typeof PAGE_SECTION_KEYS;
+export type SectionKeyFor<P extends PageSectionsKey> =
+  | SharedSectionKey
+  | (typeof PAGE_SECTION_KEYS)[P][number];
+
+/** Ordered, unique list of section keys allowed on page P. */
+function sectionsFor<P extends PageSectionsKey>(page: P) {
+  const allowed = [...SHARED_SECTION_KEYS, ...PAGE_SECTION_KEYS[page]] as unknown as [
+    SectionKeyFor<P>,
+    ...SectionKeyFor<P>[],
+  ];
+  return z
+    .array(z.enum(allowed))
+    .min(1)
+    .refine((keys) => new Set(keys).size === keys.length, "Each section may appear only once per page");
+}
+
+/** {area}, {service}, {city}, {responseTime} templates for generated area pages. */
+const templatedSeoSchema = z.strictObject({
+  title: text,
+  description: text.max(300),
 });
 
 const pagesSchema = z.strictObject({
   home: z.strictObject({
     seo: pageSeoSchema,
+    sections: sectionsFor("home"),
     hero: z.strictObject({
       eyebrow: text.optional(),
       title: text,
       subtitle: text,
+      /** Small label above the big phone number, e.g. "Call 24x7". */
+      phoneLabel: text,
       primaryCta: linkSchema,
       secondaryCta: linkSchema.optional(),
       highlights: z.array(text).max(4),
-      image: imageSchema.optional(),
-    }),
-    services: sectionCopySchema,
-    stats: sectionCopySchema,
-    testimonials: sectionCopySchema,
-    video: sectionCopySchema,
-    faq: sectionCopySchema,
-    cta: z.strictObject({
-      title: text,
-      subtitle: text.optional(),
-      primary: linkSchema,
-      secondary: linkSchema.optional(),
+      /** Show the estimate calculator inside the hero (the "signature moment"). */
+      showEstimate: z.boolean(),
     }),
   }),
   about: z.strictObject({
     seo: pageSeoSchema,
     header: pageHeaderSchema,
+    sections: sectionsFor("about"),
     story: z.strictObject({
       title: text,
       paragraphs: z.array(text).min(1),
@@ -239,32 +361,98 @@ const pagesSchema = z.strictObject({
         .array(z.strictObject({ icon: iconName, title: text, description: text }))
         .max(6),
     }),
-    team: sectionCopySchema,
-    stats: sectionCopySchema,
   }),
   services: z.strictObject({
     seo: pageSeoSchema,
     header: pageHeaderSchema,
+    sections: sectionsFor("services"),
     detail: z.strictObject({
+      sections: sectionsFor("serviceDetail"),
       featuresTitle: text,
+      priceTitle: text,
+      priceNote: text,
       ctaTitle: text,
       ctaSubtitle: text.optional(),
+      areaLinksTitle: text,
+      areaLinksSubtitle: text.optional(),
     }),
   }),
-  gallery: z.strictObject({
+  areas: z.strictObject({
     seo: pageSeoSchema,
     header: pageHeaderSchema,
+    sections: sectionsFor("areas"),
+    detail: z.strictObject({
+      sections: sectionsFor("areaDetail"),
+      /** {area} {city} {responseTime} */
+      seo: templatedSeoSchema,
+      title: text,
+      subtitle: text,
+      intro: z.array(text).min(1),
+      servicesTitle: text,
+      nearbyTitle: text,
+    }),
+    serviceArea: z.strictObject({
+      sections: sectionsFor("serviceArea"),
+      /** {service} {area} {city} {responseTime} {price} */
+      seo: templatedSeoSchema,
+      title: text,
+      subtitle: text,
+      intro: z.array(text).min(1),
+      nearbyTitle: text,
+    }),
+  }),
+  projects: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    sections: sectionsFor("projects"),
+  }),
+  reviews: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    sections: sectionsFor("reviews"),
+    /** Optional "Review us on Google" link. */
+    writeReview: linkSchema.optional(),
   }),
   faq: z.strictObject({
     seo: pageSeoSchema,
     header: pageHeaderSchema,
+    sections: sectionsFor("faq"),
+  }),
+  quote: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    sections: sectionsFor("quote"),
+    form: sectionCopySchema,
+    asideTitle: text,
+    asideNote: text,
   }),
   contact: z.strictObject({
     seo: pageSeoSchema,
     header: pageHeaderSchema,
+    sections: sectionsFor("contact"),
     form: sectionCopySchema,
     info: sectionCopySchema,
     map: sectionCopySchema,
+  }),
+});
+
+/** Copy for shared sections, used on every page that lists them. */
+const blocksSchema = z.strictObject({
+  trustBadges: sectionCopySchema,
+  services: sectionCopySchema,
+  process: sectionCopySchema,
+  estimate: sectionCopySchema,
+  beforeAfter: sectionCopySchema,
+  stats: sectionCopySchema,
+  reviews: sectionCopySchema,
+  serviceAreas: sectionCopySchema,
+  faq: sectionCopySchema,
+  team: sectionCopySchema,
+  cta: z.strictObject({
+    title: text,
+    subtitle: text.optional(),
+    primary: linkSchema,
+    secondary: linkSchema.optional(),
   }),
 });
 
@@ -363,6 +551,19 @@ export const siteSchema = z.strictObject({
         email: z.email(),
       })
       .optional(),
+    /**
+     * Disclaimer gate shown before any content until the visitor accepts it
+     * (e.g. Bar Council of India rules for advocates, ICAI guidance for CAs). Off by default.
+     */
+    disclaimerGate: z.strictObject({
+      enabled: z.boolean(),
+      title: text,
+      paragraphs: z.array(text).min(1),
+      acceptLabel: text,
+      declineLabel: text,
+      /** Where "decline" sends the visitor. */
+      declineHref: z.url({ protocol: /^https$/ }),
+    }),
   }),
   features: z.strictObject({
     /** Lite mode: disables smooth scroll and reveal animations (for low-end/fast sites). */
@@ -371,9 +572,19 @@ export const siteSchema = z.strictObject({
     whatsappButton: z.boolean(),
     mobileCallBar: z.boolean(),
     themeToggle: z.boolean(),
+    /** Thin "emergency? call now" bar above the header on every page. */
+    emergencyBar: z.boolean(),
   }),
   theme: z.strictObject({
     defaultMode: z.enum(["light", "dark", "system"]),
+    /** Colour preset from src/theme/tokens.ts COLOR_PRESETS (blue | green | orange). Font pairing: src/theme/fonts.ts. */
+    colorPreset: z.enum(COLOR_PRESET_NAMES),
+  }),
+  emergency: z.strictObject({
+    /** Short bold label, e.g. "24x7 emergency". */
+    label: text,
+    message: text,
+    callLabel: text,
   }),
   demoBadge: z.strictObject({
     enabled: z.boolean(),
@@ -387,11 +598,13 @@ export const siteSchema = z.strictObject({
      */
     endpoint: z.union([z.literal(""), z.url({ protocol: /^https$/ })]),
   }),
+  blocks: blocksSchema,
   pages: pagesSchema,
   ui: uiSchema,
 });
 
 export type Site = z.infer<typeof siteSchema>;
+export type Blocks = Site["blocks"];
 export type UiStrings = Site["ui"];
 export type Link = z.infer<typeof linkSchema>;
 export type ImageData = z.infer<typeof imageSchema>;
@@ -433,16 +646,94 @@ export const testimonialSchema = z.strictObject({
   location: text.optional(),
   quote: text,
   rating: z.number().int().min(1).max(5),
+  /** Optional links to data/services.json and data/areas.json slugs (filters per page). */
+  service: slug.optional(),
+  area: slug.optional(),
+  /** Display date, e.g. "Oct 2026". */
+  date: text.optional(),
   sample,
 });
 
 export const faqSchema = z.strictObject({
   question: text,
   answer: text,
+  /** Service slugs this question also appears on (service detail pages). */
+  services: z.array(slug).optional(),
 });
 
-export const galleryItemSchema = imageSchema.extend({
-  caption: text.optional(),
+export const areaSchema = z.strictObject({
+  slug,
+  name: text,
+  pincode: z.string().regex(/^\d{6}$/, "6-digit PIN code"),
+  /** Display string, e.g. "30–45 min". */
+  responseTime: text,
+  summary: text.max(240),
+  landmarks: z.array(text),
+  geo: z.strictObject({
+    lat: z.number().min(-90).max(90),
+    lng: z.number().min(-180).max(180),
+  }),
+  /** Slugs of areas shown as "nearby". */
+  nearby: z.array(slug),
+});
+
+export const projectSchema = z.strictObject({
+  slug,
+  title: text,
+  summary: text.max(240),
+  service: slug,
+  area: slug,
+  duration: text,
+  cost: text,
+  before: imageSchema,
+  after: imageSchema,
+  featured: z.boolean(),
+  sample,
+});
+
+export const trustBadgeSchema = z.strictObject({
+  icon: iconName,
+  title: text,
+  detail: text.optional(),
+});
+
+export const processStepSchema = z.strictObject({
+  icon: iconName,
+  title: text,
+  description: text,
+});
+
+const option = z.strictObject({ id: slug, label: text });
+
+export const ratesSchema = z.strictObject({
+  /** ISO 4217, e.g. INR. */
+  currency: z.string().regex(/^[A-Z]{3}$/),
+  /** Number formatting locale, e.g. en-IN (lakh grouping). */
+  locale: z.string().regex(/^[a-z]{2}(-[A-Z]{2})?$/),
+  /** Shown as a note; included in the estimate. */
+  visitCharge: z.number().nonnegative(),
+  /** Estimate range is total x (1 - spread) .. total x (1 + spread). */
+  spread: z.number().min(0).max(0.5),
+  /** Round low/high to the nearest multiple of this. */
+  roundTo: z.number().int().positive(),
+  services: z
+    .array(
+      z.strictObject({
+        /** Slug in data/services.json. */
+        service: slug,
+        unit: text,
+        unitPlural: text,
+        base: z.number().nonnegative(),
+        perUnit: z.number().nonnegative(),
+        minQty: z.number().int().positive(),
+        maxQty: z.number().int().positive(),
+        defaultQty: z.number().int().positive(),
+      }),
+    )
+    .min(1),
+  urgency: z.array(option.extend({ multiplier: z.number().positive(), note: text.optional() })).min(1),
+  property: z.array(option.extend({ multiplier: z.number().positive() })).min(1),
+  addOns: z.array(option.extend({ price: z.number().nonnegative() })),
 });
 
 export const statSchema = z.strictObject({
@@ -455,15 +746,22 @@ export const servicesSchema = z.array(serviceSchema);
 export const teamSchema = z.array(teamMemberSchema);
 export const testimonialsSchema = z.array(testimonialSchema);
 export const faqsSchema = z.array(faqSchema);
-export const gallerySchema = z.array(galleryItemSchema);
 export const statsSchema = z.array(statSchema);
+export const areasSchema = z.array(areaSchema);
+export const projectsSchema = z.array(projectSchema);
+export const trustBadgesSchema = z.array(trustBadgeSchema);
+export const processSchema = z.array(processStepSchema);
 
 export type Service = z.infer<typeof serviceSchema>;
 export type TeamMember = z.infer<typeof teamMemberSchema>;
 export type Testimonial = z.infer<typeof testimonialSchema>;
 export type Faq = z.infer<typeof faqSchema>;
-export type GalleryItem = z.infer<typeof galleryItemSchema>;
 export type Stat = z.infer<typeof statSchema>;
+export type Area = z.infer<typeof areaSchema>;
+export type Project = z.infer<typeof projectSchema>;
+export type TrustBadge = z.infer<typeof trustBadgeSchema>;
+export type ProcessStep = z.infer<typeof processStepSchema>;
+export type Rates = z.infer<typeof ratesSchema>;
 
 /* -------------------------------------------------------------------------- */
 /* content/legal.json                                                         */
@@ -530,5 +828,28 @@ export const contactFormSchema = z.object({
 export type ContactFormInput = z.input<typeof contactFormSchema>;
 export type ContactFormValues = z.output<typeof contactFormSchema>;
 
-export type FormKind = "contact";
-export type SubmitFormResult = { ok: true } | { ok: false; error: "invalid" | "network" };
+export const quoteFormSchema = z.object({
+  service: z.string().min(1, err("required")),
+  quantity: z.number().int().min(1, err("required")).max(999, err("tooLong")),
+  urgency: z.string().min(1, err("required")),
+  property: z.string().min(1, err("required")),
+  addOns: z.array(z.string()),
+  area: z.string().min(1, err("required")),
+  address: z.string().trim().min(1, err("required")).min(8, err("tooShort")).max(240, err("tooLong")),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, err("required")),
+  timeSlot: z.string().min(1, err("required")),
+  name: contactFormSchema.shape.name,
+  phone: contactFormSchema.shape.phone,
+  email: contactFormSchema.shape.email,
+  notes: z.string().trim().max(1000, err("tooLong")),
+  consent: contactFormSchema.shape.consent,
+  company: z.string().max(0).optional(),
+});
+
+export type QuoteFormInput = z.input<typeof quoteFormSchema>;
+export type QuoteFormValues = z.output<typeof quoteFormSchema>;
+
+export type FormKind = "contact" | "quote";
+export type SubmitFormResult =
+  | { ok: true; reference: string }
+  | { ok: false; error: "invalid" | "network" };

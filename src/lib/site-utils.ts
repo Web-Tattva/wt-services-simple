@@ -70,3 +70,23 @@ export function hoursRows(site: Site, ui: UiStrings): HoursRow[] {
   });
 }
 
+
+/** Values for {area} {city} {responseTime} {service} {price} in generated area page copy. */
+export function areaVars(
+  site: Site,
+  area: { name: string; responseTime: string },
+  service?: { title: string; price?: string },
+): Record<string, string> {
+  return {
+    area: area.name,
+    city: site.contact.address.city,
+    responseTime: area.responseTime,
+    service: service?.title ?? "",
+    price: service?.price ?? "",
+  };
+}
+
+/** Fill every string of a generated-page copy block with areaVars(). */
+export function fillAll<T extends string | string[]>(value: T, vars: Record<string, string>): T {
+  return (Array.isArray(value) ? value.map((v) => fillTemplate(v, vars)) : fillTemplate(value, vars)) as T;
+}

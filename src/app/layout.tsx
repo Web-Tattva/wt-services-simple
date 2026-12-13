@@ -4,6 +4,8 @@ import "./globals.css";
 
 import { CookieNotice } from "@/components/features/cookie-notice";
 import { DemoBadge } from "@/components/features/demo-badge";
+import { DisclaimerGate, DisclaimerScript } from "@/components/features/disclaimer-gate";
+import { EmergencyBar } from "@/components/features/emergency-bar";
 import { JsonLd } from "@/components/features/json-ld";
 import { MobileCallBar } from "@/components/features/mobile-call-bar";
 import { WhatsAppButton } from "@/components/features/whatsapp-button";
@@ -31,13 +33,21 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const callBar = features.mobileCallBar;
   const privacyPage = legalPages.find((page) => page.key === "privacy");
   const waHref = whatsappHref(site);
+  const gate = site.compliance.disclaimerGate;
 
   return (
-    // suppressHydrationWarning: ThemeScript may add the "dark" class before React hydrates.
-    <html lang={site.locale} className={fontVariables} suppressHydrationWarning>
+    // suppressHydrationWarning: ThemeScript / DisclaimerScript may change <html> before React hydrates.
+    // data-lite: CSS turns reveal animations off (see globals.css); HeavyEffect reads the same flag.
+    <html
+      lang={site.locale}
+      className={fontVariables}
+      data-lite={features.lite ? "" : undefined}
+      suppressHydrationWarning
+    >
       <head>
         <ThemeScript site={site} />
-        <style dangerouslySetInnerHTML={{ __html: tokensToCss() }} />
+        {gate.enabled ? <DisclaimerScript /> : null}
+        <style dangerouslySetInnerHTML={{ __html: tokensToCss(site.theme.colorPreset) }} />
         <noscript>
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
         </noscript>
@@ -56,6 +66,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </a>
 
         <MotionProvider lite={features.lite}>
+          {features.emergencyBar ? (
+            <EmergencyBar
+              label={site.emergency.label}
+              message={site.emergency.message}
+              callLabel={site.emergency.callLabel}
+              phone={site.contact.phone}
+              telHref={telHref(site.contact.phone)}
+            />
+          ) : null}
           <Header site={site} />
           <main id="main" className="flex-1">
             {children}
@@ -90,6 +109,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             policyLabel={ui.cookie.policyLink}
             policyHref={privacyPage ? `/legal/${privacyPage.slug}` : null}
             aboveCallBar={callBar}
+          />
+        ) : null}
+        {gate.enabled ? (
+          <DisclaimerGate
+            title={gate.title}
+            paragraphs={gate.paragraphs}
+            acceptLabel={gate.acceptLabel}
+            declineLabel={gate.declineLabel}
+            declineHref={gate.declineHref}
           />
         ) : null}
         <SmoothScrollProvider enabled={features.smoothScroll && !features.lite} />

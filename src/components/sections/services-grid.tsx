@@ -8,20 +8,22 @@ type ServicesGridProps = {
   services: Service[];
   learnMoreLabel: string;
   headingLevel?: 2 | 3;
+  /** Link target per service. Default: /services/<slug>. Area pages link to /services/<slug>/<area>. */
+  hrefFor?: (slug: string) => string;
 };
 
-export function ServicesGrid({ services, learnMoreLabel, headingLevel = 3 }: ServicesGridProps) {
+export function ServicesGrid({ services, learnMoreLabel, headingLevel = 3, hrefFor = (slug) => `/services/${slug}` }: ServicesGridProps) {
   const Title = `h${headingLevel}` as const;
   return (
     <Grid cols={3}>
-      {services.map((service, i) => (
-        <Reveal key={service.slug} delay={i * 0.06} className="h-full">
+      {services.map((service) => (
+        <Reveal key={service.slug} className="h-full">
           <Card className="group relative h-full gap-4 p-6 transition-shadow hover:shadow-lg">
             <span className="flex size-12 items-center justify-center rounded-lg bg-accent text-primary">
               <Icon name={service.icon} className="size-6" />
             </span>
             <Title className="font-heading text-lg font-semibold">
-              <Link href={`/services/${service.slug}`} className="after:absolute after:inset-0 after:rounded-xl">
+              <Link href={hrefFor(service.slug)} className="after:absolute after:inset-0 after:rounded-xl">
                 {service.title}
               </Link>
             </Title>

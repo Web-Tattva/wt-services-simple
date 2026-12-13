@@ -1,7 +1,12 @@
 [
-  { "question": "Which areas do you serve?", "answer": "We serve all of Pune and nearby areas. Message us your location and we will confirm availability." },
-  { "question": "How do I book?", "answer": "Call us, send a WhatsApp message or use the contact form. We will confirm a time slot that suits you." },
-  { "question": "How much does it cost?", "answer": "Prices depend on the service. You always get a clear quote before any work starts, with no hidden charges." },
-  { "question": "Which payment methods do you accept?", "answer": "We accept UPI, cards, bank transfer and cash." },
-  { "question": "Can I reschedule?", "answer": "Yes. Let us know at least a few hours in advance and we will find a new slot." }
+  { "question": "How accurate is the online estimate?", "answer": "The calculator uses our current rate card, so most final bills land inside the range it shows. The plumber confirms a fixed price on site before starting. If the job is different from what you described, you can say no and pay only the visit charge." },
+  { "question": "Is there a visit charge?", "answer": "Yes, ₹149 for an inspection visit. It is waived when you go ahead with the work." },
+  { "question": "Are parts and materials included in the price?", "answer": "Prices are for labour. Parts are extra and charged at MRP with the bill. You can also buy parts yourself and we will fit them.", "services": ["tap-and-mixer-repair", "bathroom-fitting", "geyser-installation", "pipeline-replacement"] },
+  { "question": "Do you really come within 60 minutes in an emergency?", "answer": "For burst pipes, major leaks and overflowing drains we send the nearest free plumber, usually within 60 minutes in the areas we serve. Night and Sunday emergency visits cost more, and the calculator shows this when you pick Emergency." },
+  { "question": "What does the 90-day warranty cover?", "answer": "If the same problem comes back at the same point within 90 days, we fix it free. It covers our workmanship, while parts carry the manufacturer's warranty. CPVC pipeline work has a one-year workmanship warranty." },
+  { "question": "Will you break my tiles to find a leak?", "answer": "Only if we have to, and never without asking. We trace leaks with a moisture meter and pressure test first, and open the smallest area possible.", "services": ["leak-repair", "pipeline-replacement"] },
+  { "question": "Do you use acid to clear blocked drains?", "answer": "No. Acid damages PVC and CPVC lines. We use spring cables and jetting machines.", "services": ["drain-cleaning", "toilet-repair"] },
+  { "question": "How long does tank cleaning take, and do we need to store water?", "answer": "About three hours for a 1,000 L tank. Store enough water for drinking and cooking for half a day. We refill the tank when we finish.", "services": ["water-tank-cleaning"] },
+  { "question": "How can I pay?", "answer": "UPI, debit or credit card, or cash, after the work is done. You get a GST invoice on WhatsApp and email." },
+  { "question": "Do you work with housing societies and offices?", "answer": "Yes. We offer annual maintenance contracts for societies, offices and restaurants, with priority response and monthly checks." }
 ]

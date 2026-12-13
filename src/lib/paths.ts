@@ -8,3 +8,6 @@ export function normalizePath(path: string): string {
   if (path === "/") return "/";
   return path.replace(/\/+$/, "") || "/";
 }
+
+/** localStorage key that remembers an accepted compliance disclaimer (DisclaimerGate). */
+export const DISCLAIMER_STORAGE_KEY = "wt-disclaimer-accepted";

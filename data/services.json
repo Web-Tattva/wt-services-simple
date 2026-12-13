@@ -1,59 +1,113 @@
 [
   {
-    "slug": "consultation",
-    "title": "Consultation",
-    "summary": "A one-to-one session to understand your needs and recommend the right next step.",
+    "slug": "leak-repair",
+    "title": "Leak detection and repair",
+    "summary": "Dripping pipes, damp walls or a rising water bill. We find the leak without breaking tiles at random and fix it the same day.",
     "description": [
-      "Every engagement starts with a clear conversation. We listen, ask the right questions and explain your options in plain language.",
-      "You leave with a written summary and a transparent quote, with no obligation to continue."
+      "Most leaks in Pune homes start at old GI joints, concealed bathroom lines or the trap under the kitchen sink. Our plumbers use a moisture meter and a pressure test to find the exact point before any chiselling.",
+      "We replace the failed joint or section, re-test the line and leave the area clean. If tiles have to come off, we tell you first and quote the tiling separately."
     ],
-    "icon": "message",
-    "features": ["30–45 minute session", "Written summary", "Transparent quote"],
+    "icon": "droplets",
+    "image": { "src": "/images/project-kitchen-leak-after.webp", "alt": "New chrome sink trap under a kitchen sink, dry and leak-free", "width": 1200, "height": 900 },
+    "features": ["Moisture-meter leak tracing", "Pressure test before and after", "Joint or section replacement", "90-day leak-free warranty"],
+    "price": "From ₹449",
+    "featured": true,
+    "seo": { "title": "Leak detection and repair in Pune", "description": "Find and fix leaking pipes, damp walls and concealed line leaks in Pune. Upfront price, 90-day warranty. Call FlowFix Plumbing." }
+  },
+  {
+    "slug": "tap-and-mixer-repair",
+    "title": "Tap and mixer repair",
+    "summary": "Dripping taps, loose mixers, low flow or a stuck diverter. Repaired or replaced in under an hour.",
+    "description": [
+      "A dripping tap wastes up to 20 litres a day. We replace washers, cartridges and O-rings, descale aerators and fix diverters on wall mixers.",
+      "Need a new tap? We fit the one you bought, or bring an ISI-marked option at MRP with the bill."
+    ],
+    "icon": "droplet",
+    "features": ["Washer, cartridge and spindle replacement", "Aerator descaling", "Wall mixer and diverter repair", "New tap fitting"],
+    "price": "From ₹199",
+    "featured": true
+  },
+  {
+    "slug": "drain-cleaning",
+    "title": "Drain and sewer unblocking",
+    "summary": "Slow sinks, overflowing floor traps and blocked toilets cleared with machines, not acid.",
+    "description": [
+      "We clear kitchen sinks, bathroom floor traps, wash-basin waste lines and society chambers with spring cables and high-pressure jetting. No harsh chemicals that eat your pipes.",
+      "After clearing we run water through every outlet and tell you what caused the block, so it does not come back next month."
+    ],
+    "icon": "waves",
+    "image": { "src": "/images/project-drain-after.webp", "alt": "Clean stainless steel floor drain with water flowing freely", "width": 1200, "height": 900 },
+    "features": ["Spring cable and jetting machines", "No acid or caustic chemicals", "Chamber and line cleaning", "Cause explained after the job"],
+    "price": "From ₹599",
+    "featured": true
+  },
+  {
+    "slug": "bathroom-fitting",
+    "title": "Bathroom fitting and installation",
+    "summary": "Wash basins, showers, health faucets, WCs and accessories fitted neatly and level.",
+    "description": [
+      "Moving into a new flat or renovating a bathroom? We fit basins, wall-hung and floor-mounted WCs, shower sets, health faucets, towel rods and mirrors.",
+      "Every fitting is levelled, sealed with the right silicone and tested for leaks before we leave."
+    ],
+    "icon": "shower-head",
+    "image": { "src": "/images/project-bathroom-after.webp", "alt": "Renovated bathroom with a new shower set and clean white tiles", "width": 1200, "height": 900 },
+    "features": ["Basins, WCs and shower sets", "Concealed diverter fitting", "Accessories and mirrors", "Leak test on every fitting"],
+    "price": "From ₹799",
+    "featured": true
+  },
+  {
+    "slug": "toilet-repair",
+    "title": "Toilet and flush tank repair",
+    "summary": "Running flush, weak flush, leaking seat or a wobbly WC. Fixed on the first visit.",
+    "description": [
+      "We repair and replace flush valves, fill valves, push buttons and seat-cover hinges on all common brands, and re-seal WCs that leak at the floor.",
+      "For Indian-style toilets we replace P-traps and inlet pipes without breaking the whole floor wherever possible."
+    ],
+    "icon": "toilet",
+    "features": ["Flush and fill valve replacement", "WC re-seating and sealing", "Concealed cistern service", "Seat cover replacement"],
+    "price": "From ₹349",
+    "featured": false
+  },
+  {
+    "slug": "water-tank-cleaning",
+    "title": "Water tank cleaning",
+    "summary": "Overhead and underground tanks emptied, scrubbed, disinfected and refilled in about three hours.",
+    "description": [
+      "Sludge, algae and rust build up in tanks within six months. We follow a six-step process: drain, sludge removal, scrubbing, high-pressure rinse, disinfection and UV check.",
+      "Housing societies get a dated cleaning certificate for the notice board."
+    ],
+    "icon": "cylinder",
+    "image": { "src": "/images/project-tank-after.webp", "alt": "Inside of a clean, freshly disinfected water storage tank", "width": 1200, "height": 900 },
+    "features": ["Six-step cleaning process", "Food-grade disinfectant", "Sludge removed, not flushed into drains", "Cleaning certificate for societies"],
+    "price": "From ₹899",
+    "featured": true
+  },
+  {
+    "slug": "geyser-installation",
+    "title": "Geyser installation and repair",
+    "summary": "New geyser fitting, shifting, and repair of thermostats, elements and leaking inlets.",
+    "description": [
+      "We install storage and instant geysers of every major brand with a pressure-release valve and proper earthing check, and shift old units when you renovate.",
+      "Not heating or tripping the MCB? We test the element and thermostat and replace only what is faulty."
+    ],
+    "icon": "flame",
+    "image": { "src": "/images/project-geyser-after.webp", "alt": "Newly installed white storage geyser with neat inlet and outlet pipes", "width": 1200, "height": 900 },
+    "features": ["Installation with pressure-release valve", "Element and thermostat repair", "Inlet and outlet leak repair", "Shifting during renovation"],
     "price": "From ₹499",
-    "featured": true
+    "featured": false
   },
   {
-    "slug": "standard-service",
-    "title": "Standard service",
-    "summary": "Our most popular service, delivered by trained staff with quality checks at every step.",
+    "slug": "pipeline-replacement",
+    "title": "Pipeline replacement (CPVC)",
+    "summary": "Old, rusty GI lines replaced with CPVC for clean water and steady pressure, point by point.",
     "description": [
-      "Our standard service covers everything most customers need, delivered on schedule by a trained team.",
-      "We follow a simple checklist and share an update when the job is done."
+      "Rust-coloured water and falling pressure usually mean corroded GI pipes. We replace them with ISI-marked CPVC, one bathroom or kitchen point at a time, so your home stays usable.",
+      "Concealed or surface work, your choice. Every line is pressure-tested for 30 minutes before the walls are closed."
     ],
-    "icon": "wrench",
-    "image": {
-      "src": "/images/placeholder-service.webp",
-      "alt": "Team member at work",
-      "width": 1200,
-      "height": 800
-    },
-    "features": ["Trained, verified staff", "Quality checklist", "Completion report"],
+    "icon": "construction",
+    "image": { "src": "/images/project-pipeline-after.webp", "alt": "Neat new CPVC pipelines fixed along a wall with clamps", "width": 1200, "height": 900 },
+    "features": ["ISI-marked CPVC pipes and fittings", "Concealed or surface lines", "30-minute pressure test", "One-year workmanship warranty"],
     "price": "From ₹1,499",
-    "featured": true
-  },
-  {
-    "slug": "premium-care",
-    "title": "Premium care",
-    "summary": "Priority scheduling and extended support for customers who want the very best.",
-    "description": [
-      "Premium care adds priority time slots, a dedicated coordinator and extended follow-up support.",
-      "Ideal for busy households and businesses that cannot afford delays."
-    ],
-    "icon": "sparkles",
-    "features": ["Priority scheduling", "Dedicated coordinator", "Extended follow-up"],
-    "price": "From ₹2,999",
-    "featured": true
-  },
-  {
-    "slug": "annual-plan",
-    "title": "Annual plan",
-    "summary": "Regular scheduled visits all year round at a discounted package price.",
-    "description": [
-      "Set it and forget it. We schedule regular visits through the year and remind you before each one.",
-      "Annual plans include discounted pricing and priority support."
-    ],
-    "icon": "calendar",
-    "features": ["Scheduled visits", "Reminders before each visit", "Package discount"],
     "featured": false
   }
 ]

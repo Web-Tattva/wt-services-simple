@@ -1,0 +1,7 @@
+[
+  { "icon": "user-check", "title": "Verified plumbers", "detail": "Police-verified, trained in-house" },
+  { "icon": "indian-rupee", "title": "Upfront prices", "detail": "Quote before any work starts" },
+  { "icon": "shield-check", "title": "90-day warranty", "detail": "On every repair we do" },
+  { "icon": "timer", "title": "60-min emergency", "detail": "24x7, all of west and east Pune" },
+  { "icon": "receipt", "title": "GST bill", "detail": "Digital invoice for every job" }
+]

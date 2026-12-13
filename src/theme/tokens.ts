@@ -6,9 +6,16 @@
  * shadow-md, font-heading, py-section, max-w-container...) read those variables via
  * the @theme block in src/app/globals.css.
  *
- * To re-skin a niche: change the values here (and fonts in ./fonts.ts). Nothing else.
+ * "Simple Clean" style: a clean white layout with ONE accent colour.
+ * - `tokens.colors` holds the neutral base (white, greys, text, borders).
+ * - COLOR_PRESETS hold the accent colour set. Pick one in site.json `theme.colorPreset`
+ *   (blue | green | orange). A preset overrides only the accent-related variables.
+ * - Fonts: site.json `theme.fontPairing` (see ./fonts.ts).
+ *
+ * To add a preset: add its name to ./presets.ts and an entry to COLOR_PRESETS below.
  * Colours use OKLCH. Keep foreground/background pairs at WCAG AA contrast (4.5:1).
  */
+import type { ColorPresetName } from "./presets";
 
 type ColorScale = {
   background: string;
@@ -38,6 +45,25 @@ type ColorScale = {
   /** WhatsApp button background + text/icon colour (keep 4.5:1 contrast: white text sits on it). */
   whatsapp: string;
   "whatsapp-foreground": string;
+  /** Emergency bar background + text (keep 4.5:1). */
+  emergency: string;
+  "emergency-foreground": string;
+};
+
+/** The accent-related variables a colour preset sets. */
+type AccentKeys =
+  | "primary"
+  | "primary-foreground"
+  | "accent"
+  | "accent-foreground"
+  | "ring"
+  | "highlight"
+  | "surface";
+
+export type ColorPreset = {
+  light: Pick<ColorScale, AccentKeys>;
+  dark: Pick<ColorScale, AccentKeys>;
+  og: Tokens["og"];
 };
 
 export type Tokens = {
@@ -70,7 +96,7 @@ export type Tokens = {
 export const tokens: Tokens = {
   colors: {
     light: {
-      background: "oklch(0.995 0.002 250)",
+      background: "oklch(1 0 0)",
       foreground: "oklch(0.21 0.03 260)",
       card: "oklch(1 0 0)",
       "card-foreground": "oklch(0.21 0.03 260)",
@@ -94,6 +120,8 @@ export const tokens: Tokens = {
       surface: "oklch(0.975 0.008 255)",
       whatsapp: "oklch(0.5 0.13 150)",
       "whatsapp-foreground": "oklch(1 0 0)",
+      emergency: "oklch(0.5 0.2 27)",
+      "emergency-foreground": "oklch(1 0 0)",
     },
     dark: {
       background: "oklch(0.17 0.02 260)",
@@ -120,6 +148,8 @@ export const tokens: Tokens = {
       surface: "oklch(0.2 0.022 260)",
       whatsapp: "oklch(0.5 0.13 150)",
       "whatsapp-foreground": "oklch(1 0 0)",
+      emergency: "oklch(0.5 0.2 27)",
+      "emergency-foreground": "oklch(1 0 0)",
     },
   },
   radius: "0.75rem",
@@ -151,14 +181,97 @@ export const tokens: Tokens = {
   },
 };
 
+/**
+ * Accent colour presets. One accent per site ("Simple Clean").
+ * - blue:   trust blue. Plumbers, electricians, AC/appliance repair, lawyers, CAs.
+ * - green:  fresh green. Cleaning, pest control, water purifiers, gardeners, solar.
+ * - orange: warm orange. Carpenters, painters, handymen, movers, interior fit-outs.
+ */
+export const COLOR_PRESETS: Record<ColorPresetName, ColorPreset> = {
+  blue: {
+    light: {
+      primary: "oklch(0.48 0.17 258)",
+      "primary-foreground": "oklch(0.99 0 0)",
+      accent: "oklch(0.95 0.025 255)",
+      "accent-foreground": "oklch(0.27 0.05 260)",
+      ring: "oklch(0.55 0.17 258)",
+      highlight: "oklch(0.48 0.17 258)",
+      surface: "oklch(0.977 0.007 255)",
+    },
+    dark: {
+      primary: "oklch(0.74 0.13 255)",
+      "primary-foreground": "oklch(0.2 0.04 260)",
+      accent: "oklch(0.29 0.035 260)",
+      "accent-foreground": "oklch(0.96 0.005 255)",
+      ring: "oklch(0.74 0.13 255)",
+      highlight: "oklch(0.78 0.12 255)",
+      surface: "oklch(0.2 0.022 260)",
+    },
+    og: { from: "#1e3a8a", to: "#2563eb", text: "#ffffff" },
+  },
+  green: {
+    light: {
+      primary: "oklch(0.47 0.12 160)",
+      "primary-foreground": "oklch(0.99 0 0)",
+      accent: "oklch(0.95 0.03 160)",
+      "accent-foreground": "oklch(0.3 0.06 160)",
+      ring: "oklch(0.55 0.12 160)",
+      highlight: "oklch(0.46 0.11 160)",
+      surface: "oklch(0.978 0.008 160)",
+    },
+    dark: {
+      primary: "oklch(0.76 0.13 160)",
+      "primary-foreground": "oklch(0.2 0.04 160)",
+      accent: "oklch(0.29 0.035 160)",
+      "accent-foreground": "oklch(0.96 0.005 160)",
+      ring: "oklch(0.76 0.13 160)",
+      highlight: "oklch(0.8 0.12 160)",
+      surface: "oklch(0.2 0.02 160)",
+    },
+    og: { from: "#065f46", to: "#059669", text: "#ffffff" },
+  },
+  orange: {
+    light: {
+      primary: "oklch(0.52 0.16 45)",
+      "primary-foreground": "oklch(0.99 0 0)",
+      accent: "oklch(0.96 0.03 60)",
+      "accent-foreground": "oklch(0.32 0.08 45)",
+      ring: "oklch(0.6 0.16 45)",
+      highlight: "oklch(0.5 0.15 45)",
+      surface: "oklch(0.98 0.01 70)",
+    },
+    dark: {
+      primary: "oklch(0.78 0.14 60)",
+      "primary-foreground": "oklch(0.22 0.05 45)",
+      accent: "oklch(0.3 0.04 50)",
+      "accent-foreground": "oklch(0.96 0.01 60)",
+      ring: "oklch(0.78 0.14 60)",
+      highlight: "oklch(0.8 0.13 60)",
+      surface: "oklch(0.21 0.02 50)",
+    },
+    og: { from: "#9a3412", to: "#ea580c", text: "#ffffff" },
+  },
+};
+
+/** Base tokens with a colour preset applied. */
+export function withPreset(preset: ColorPresetName, t: Tokens = tokens): Tokens {
+  const p = COLOR_PRESETS[preset];
+  return {
+    ...t,
+    colors: { light: { ...t.colors.light, ...p.light }, dark: { ...t.colors.dark, ...p.dark } },
+    og: p.og,
+  };
+}
+
 function declarations(vars: Record<string, string>): string {
   return Object.entries(vars)
     .map(([name, value]) => `--${name}:${value};`)
     .join("");
 }
 
-/** Serialise tokens to CSS custom properties for :root (light) and .dark. */
-export function tokensToCss(t: Tokens = tokens): string {
+/** Serialise tokens (with a colour preset) to CSS custom properties for :root (light) and .dark. */
+export function tokensToCss(preset: ColorPresetName, base: Tokens = tokens): string {
+  const t = withPreset(preset, base);
   const shared = {
     radius: t.radius,
     "wt-spacing": t.spacing.unit,

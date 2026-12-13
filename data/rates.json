@@ -1,0 +1,32 @@
+{
+  "currency": "INR",
+  "locale": "en-IN",
+  "visitCharge": 149,
+  "spread": 0.1,
+  "roundTo": 50,
+  "services": [
+    { "service": "leak-repair", "unit": "leak point", "unitPlural": "leak points", "base": 449, "perUnit": 249, "minQty": 1, "maxQty": 10, "defaultQty": 1 },
+    { "service": "tap-and-mixer-repair", "unit": "tap", "unitPlural": "taps", "base": 199, "perUnit": 149, "minQty": 1, "maxQty": 12, "defaultQty": 2 },
+    { "service": "drain-cleaning", "unit": "blocked outlet", "unitPlural": "blocked outlets", "base": 599, "perUnit": 399, "minQty": 1, "maxQty": 8, "defaultQty": 1 },
+    { "service": "bathroom-fitting", "unit": "fixture", "unitPlural": "fixtures", "base": 799, "perUnit": 599, "minQty": 1, "maxQty": 15, "defaultQty": 3 },
+    { "service": "toilet-repair", "unit": "toilet", "unitPlural": "toilets", "base": 349, "perUnit": 299, "minQty": 1, "maxQty": 6, "defaultQty": 1 },
+    { "service": "water-tank-cleaning", "unit": "tank up to 1,000 L", "unitPlural": "tanks up to 1,000 L", "base": 899, "perUnit": 699, "minQty": 1, "maxQty": 10, "defaultQty": 1 },
+    { "service": "geyser-installation", "unit": "geyser", "unitPlural": "geysers", "base": 499, "perUnit": 399, "minQty": 1, "maxQty": 6, "defaultQty": 1 },
+    { "service": "pipeline-replacement", "unit": "water point", "unitPlural": "water points", "base": 1499, "perUnit": 1199, "minQty": 1, "maxQty": 30, "defaultQty": 4 }
+  ],
+  "urgency": [
+    { "id": "scheduled", "label": "Scheduled", "multiplier": 1, "note": "Any slot in the next 7 days" },
+    { "id": "same-day", "label": "Same day", "multiplier": 1.15, "note": "Before 8 pm today" },
+    { "id": "emergency", "label": "Emergency", "multiplier": 1.5, "note": "At your door in about 60 minutes, 24x7" }
+  ],
+  "property": [
+    { "id": "apartment", "label": "Apartment", "multiplier": 1 },
+    { "id": "independent-house", "label": "Independent house", "multiplier": 1.1 },
+    { "id": "commercial", "label": "Shop or office", "multiplier": 1.2 }
+  ],
+  "addOns": [
+    { "id": "old-fitting-removal", "label": "Remove and dispose of old fittings", "price": 149 },
+    { "id": "pressure-test", "label": "Full-home pressure test", "price": 249 },
+    { "id": "extended-warranty", "label": "Extend warranty to 6 months", "price": 299 }
+  ]
+}

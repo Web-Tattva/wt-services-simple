@@ -15,23 +15,31 @@
 import { z } from "zod";
 
 import {
+  areasSchema,
   faqsSchema,
-  gallerySchema,
   legalSchema,
+  processSchema,
+  projectsSchema,
+  ratesSchema,
+  trustBadgesSchema,
   servicesSchema,
   siteSchema,
   statsSchema,
   teamSchema,
   testimonialsSchema,
+  type Area,
   type Faq,
-  type GalleryItem,
   type LegalKey,
   type LegalPage,
+  type ProcessStep,
+  type Project,
+  type Rates,
   type Service,
   type Site,
   type Stat,
   type TeamMember,
   type Testimonial,
+  type TrustBadge,
   type UiStrings,
 } from "./schema";
 import { fillTemplate } from "./template";
@@ -82,8 +90,20 @@ const loadTestimonials = once(async () =>
 const loadFaqs = once(async () =>
   parse("data/faqs.json", faqsSchema, (await import("@data/faqs.json")).default),
 );
-const loadGallery = once(async () =>
-  parse("data/gallery.json", gallerySchema, (await import("@data/gallery.json")).default),
+const loadAreas = once(async () =>
+  parse("data/areas.json", areasSchema, (await import("@data/areas.json")).default),
+);
+const loadProjects = once(async () =>
+  parse("data/projects.json", projectsSchema, (await import("@data/projects.json")).default),
+);
+const loadTrustBadges = once(async () =>
+  parse("data/trust-badges.json", trustBadgesSchema, (await import("@data/trust-badges.json")).default),
+);
+const loadProcess = once(async () =>
+  parse("data/process.json", processSchema, (await import("@data/process.json")).default),
+);
+const loadRates = once(async () =>
+  parse("data/rates.json", ratesSchema, (await import("@data/rates.json")).default),
 );
 const loadStats = once(async () =>
   parse("data/stats.json", statsSchema, (await import("@data/stats.json")).default),
@@ -147,16 +167,50 @@ export async function getTeam(): Promise<TeamMember[]> {
   return loadTeam();
 }
 
-export async function getTestimonials(): Promise<Testimonial[]> {
-  return loadTestimonials();
+/** Reviews, optionally only those tagged with a service and/or area slug. */
+export async function getTestimonials(filter: { service?: string; area?: string } = {}): Promise<Testimonial[]> {
+  return (await loadTestimonials()).filter(
+    (t) => (!filter.service || t.service === filter.service) && (!filter.area || t.area === filter.area),
+  );
 }
 
-export async function getFaqs(): Promise<Faq[]> {
-  return loadFaqs();
+/** All FAQs, or (with a service slug) the ones tagged for that service. */
+export async function getFaqs(service?: string): Promise<Faq[]> {
+  const faqs = await loadFaqs();
+  return service ? faqs.filter((f) => f.services?.includes(service)) : faqs;
 }
 
-export async function getGallery(): Promise<GalleryItem[]> {
-  return loadGallery();
+export async function getAreas(): Promise<Area[]> {
+  return loadAreas();
+}
+
+export async function getArea(slug: string): Promise<Area | undefined> {
+  return (await loadAreas()).find((a) => a.slug === slug);
+}
+
+/** Projects (before/after). Filter by service/area slug, or featured only. */
+export async function getProjects(
+  filter: { service?: string; area?: string; featured?: boolean } = {},
+): Promise<Project[]> {
+  return (await loadProjects()).filter(
+    (p) =>
+      (!filter.service || p.service === filter.service) &&
+      (!filter.area || p.area === filter.area) &&
+      (!filter.featured || p.featured),
+  );
+}
+
+export async function getTrustBadges(): Promise<TrustBadge[]> {
+  return loadTrustBadges();
+}
+
+export async function getProcessSteps(): Promise<ProcessStep[]> {
+  return loadProcess();
+}
+
+/** Rate card that drives the estimate calculator (data/rates.json). */
+export async function getRates(): Promise<Rates> {
+  return loadRates();
 }
 
 export async function getStats(): Promise<Stat[]> {
@@ -166,12 +220,14 @@ export async function getStats(): Promise<Stat[]> {
 /** Collections whose items have a slug and can be fetched one by one. */
 type SluggedCollections = {
   services: Service;
+  areas: Area;
 };
 
 const itemResolvers: {
   [C in keyof SluggedCollections]: (slug: string) => Promise<SluggedCollections[C] | undefined>;
 } = {
   services: getService,
+  areas: getArea,
 };
 
 /** Generic single-item lookup by slug. Returns undefined when not found. */

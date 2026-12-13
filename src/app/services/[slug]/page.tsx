@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/features/json-ld";
-import { Badge, Button, Heading, Icon, Image, Section, SmartLink } from "@/components/primitives";
-import { ContactDetails } from "@/components/sections/contact-details";
+import { LinkListSection } from "@/components/sections/link-list-section";
 import { PageHeader } from "@/components/sections/page-header";
-import { getItem, getServices, getSite } from "@/lib/data";
-import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
-import { slugParams } from "@/lib/routes";
+import { SectionList, sharedSections } from "@/components/sections/registry";
+import { ServiceDetail } from "@/components/sections/service-detail";
+import { getAreas, getFaqs, getItem, getServices, getSite } from "@/lib/data";
+import { serviceAreaPath, slugParams } from "@/lib/routes";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { fillTemplate } from "@/lib/template";
 
 /** Only slugs from data/services.json exist; anything else is a 404. */
 export const dynamicParams = false;
@@ -31,9 +33,10 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params;
-  const [site, service] = await Promise.all([getSite(), getItem("services", slug)]);
+  const [site, service, areas] = await Promise.all([getSite(), getItem("services", slug), getAreas()]);
   if (!service) notFound();
 
+  const [shared, faqs] = await Promise.all([sharedSections({ service }), getFaqs(service.slug)]);
   const { ui } = site;
   const page = site.pages.services;
   const path = `/services/${service.slug}`;
@@ -46,61 +49,25 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   return (
     <>
       <PageHeader title={service.title} subtitle={service.summary} breadcrumbs={crumbs} breadcrumbLabel={ui.breadcrumb} />
-
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16">
-          <article className="flex flex-col gap-6">
-            {service.image ? (
-              <Image
-                image={service.image}
-                sizes="(min-width: 1024px) 60vw, 100vw"
-                className="h-auto w-full rounded-2xl border"
-              />
-            ) : null}
-            {service.price ? (
-              <Badge variant="secondary" className="self-start px-3 py-1 text-sm">
-                {service.price}
-              </Badge>
-            ) : null}
-            {service.description.map((p) => (
-              <p key={p} className="text-lg text-muted-foreground">
-                {p}
-              </p>
-            ))}
-            {service.features.length > 0 ? (
-              <div>
-                <Heading level={2} size="md" className="mb-4">
-                  {page.detail.featuresTitle}
-                </Heading>
-                <ul className="grid gap-3 sm:grid-cols-2">
-                  {service.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2">
-                      <Icon name="circle-check" className="mt-0.5 size-5 text-success" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-            <Button asChild variant="ghost" className="self-start">
-              <SmartLink href="/services">
-                <Icon name="arrow-right" className="size-4 rotate-180" />
-                {ui.backToServices}
-              </SmartLink>
-            </Button>
-          </article>
-
-          <aside className="h-fit rounded-2xl border bg-card p-6 shadow-sm lg:sticky lg:top-[calc(var(--wt-header)+1.5rem)]">
-            <Heading level={2} size="md">
-              {page.detail.ctaTitle}
-            </Heading>
-            {page.detail.ctaSubtitle ? <p className="mt-2 mb-6 text-muted-foreground">{page.detail.ctaSubtitle}</p> : null}
-            <ContactDetails site={site} compact />
-          </aside>
-        </div>
-      </Section>
-
-      <JsonLd data={[serviceJsonLd(site, service), breadcrumbJsonLd(site, crumbs)]} />
+      <SectionList
+        order={page.detail.sections}
+        sections={{
+          ...shared,
+          detail: (ctx) => <ServiceDetail {...ctx} service={service} copy={page.detail} site={site} />,
+          areaLinks: (ctx) => (
+            <LinkListSection
+              {...ctx}
+              copy={{ title: page.detail.areaLinksTitle, subtitle: page.detail.areaLinksSubtitle }}
+              links={areas.map((area) => ({
+                href: serviceAreaPath(service.slug, area.slug),
+                title: fillTemplate(site.pages.areas.serviceArea.title, { service: service.title, area: area.name }),
+                meta: `${ui.areas.responseTime}: ${area.responseTime}`,
+              }))}
+            />
+          ),
+        }}
+      />
+      <JsonLd data={[serviceJsonLd(site, service), breadcrumbJsonLd(site, crumbs), ...(faqs.length ? [faqJsonLd(faqs)] : [])]} />
     </>
   );
 }

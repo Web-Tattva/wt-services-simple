@@ -1,5 +1,5 @@
 [
-  { "name": "Asha Patil", "role": "Founder", "bio": "Started the business in 2015 and still leads every new project.", "sample": true },
-  { "name": "Rahul Deshmukh", "role": "Operations lead", "bio": "Makes sure every visit happens on time and to standard.", "sample": true },
-  { "name": "Neha Kulkarni", "role": "Customer care", "bio": "Your first point of contact for bookings and questions.", "sample": true }
+  { "name": "Sanjay Jadhav", "role": "Founder and master plumber", "bio": "25 years on the tools. Started FlowFix in 2014 with one scooter and a toolbox.", "sample": true },
+  { "name": "Imran Shaikh", "role": "Senior plumber, west Pune", "bio": "Leads our Kothrud and Baner crew. Specialist in concealed CPVC work.", "sample": true },
+  { "name": "Priya Kale", "role": "Bookings and customer care", "bio": "Answers your call, sends the quote and makes sure the plumber arrives on time.", "sample": true }
 ]

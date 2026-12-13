@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "kitchen-sink-leak-kothrud",
+    "title": "Rusted sink trap replaced",
+    "summary": "A corroded GI trap under a 20-year-old kitchen sink had soaked the cabinet base. Replaced with a chrome bottle trap and flexible connectors.",
+    "service": "leak-repair",
+    "area": "kothrud",
+    "duration": "1.5 hours",
+    "cost": "₹1,150",
+    "before": { "src": "/images/project-kitchen-leak-before.webp", "alt": "Rusty, dripping pipe under a kitchen sink with a puddle on the cabinet floor", "width": 1200, "height": 900 },
+    "after": { "src": "/images/project-kitchen-leak-after.webp", "alt": "New chrome sink trap under a kitchen sink, dry and leak-free", "width": 1200, "height": 900 },
+    "featured": true,
+    "sample": true
+  },
+  {
+    "slug": "bathroom-refit-baner",
+    "title": "Bathroom refit in a 2BHK",
+    "summary": "Old stained fittings and a leaking diverter replaced with a new shower set, basin mixer and health faucet.",
+    "service": "bathroom-fitting",
+    "area": "baner",
+    "duration": "1 day",
+    "cost": "₹6,800",
+    "before": { "src": "/images/project-bathroom-before.webp", "alt": "Old bathroom with stained tiles and a broken, rusty shower", "width": 1200, "height": 900 },
+    "after": { "src": "/images/project-bathroom-after.webp", "alt": "Renovated bathroom with a new shower set and clean white tiles", "width": 1200, "height": 900 },
+    "featured": true,
+    "sample": true
+  },
+  {
+    "slug": "overhead-tank-aundh",
+    "title": "Society overhead tank cleaned",
+    "summary": "Two 5,000 L overhead tanks with heavy sludge cleaned and disinfected for a 24-flat society, with a certificate for the notice board.",
+    "service": "water-tank-cleaning",
+    "area": "aundh",
+    "duration": "6 hours",
+    "cost": "₹7,500",
+    "before": { "src": "/images/project-tank-before.webp", "alt": "Inside of a water tank with brown sludge and algae on the walls", "width": 1200, "height": 900 },
+    "after": { "src": "/images/project-tank-after.webp", "alt": "Inside of a clean, freshly disinfected water storage tank", "width": 1200, "height": 900 },
+    "featured": true,
+    "sample": true
+  },
+  {
+    "slug": "floor-drain-wakad",
+    "title": "Overflowing floor trap cleared",
+    "summary": "Hair and soap build-up had blocked a bathroom floor trap on the 11th floor. Cleared with a spring cable and fitted a hair-catcher grate.",
+    "service": "drain-cleaning",
+    "area": "wakad",
+    "duration": "45 minutes",
+    "cost": "₹750",
+    "before": { "src": "/images/project-drain-before.webp", "alt": "Bathroom floor drain blocked with standing dirty water", "width": 1200, "height": 900 },
+    "after": { "src": "/images/project-drain-after.webp", "alt": "Clean stainless steel floor drain with water flowing freely", "width": 1200, "height": 900 },
+    "featured": false,
+    "sample": true
+  },
+  {
+    "slug": "geyser-swap-viman-nagar",
+    "title": "Old geyser swapped for a 25 L unit",
+    "summary": "A rusted 15-year-old geyser leaking at the inlet replaced with a new 25 L storage geyser, pressure-release valve and fresh connections.",
+    "service": "geyser-installation",
+    "area": "viman-nagar",
+    "duration": "2 hours",
+    "cost": "₹1,350 (labour)",
+    "before": { "src": "/images/project-geyser-before.webp", "alt": "Old rusty geyser on a bathroom wall with water stains below it", "width": 1200, "height": 900 },
+    "after": { "src": "/images/project-geyser-after.webp", "alt": "Newly installed white storage geyser with neat inlet and outlet pipes", "width": 1200, "height": 900 },
+    "featured": false,
+    "sample": true
+  },
+  {
+    "slug": "cpvc-pipeline-hadapsar",
+    "title": "GI to CPVC pipeline change",
+    "summary": "Rust-brown water and low pressure in an independent house. Replaced 9 water points of corroded GI with concealed CPVC over two days.",
+    "service": "pipeline-replacement",
+    "area": "hadapsar",
+    "duration": "2 days",
+    "cost": "₹14,900",
+    "before": { "src": "/images/project-pipeline-before.webp", "alt": "Corroded old iron pipes with rust stains along a wall", "width": 1200, "height": 900 },
+    "after": { "src": "/images/project-pipeline-after.webp", "alt": "Neat new CPVC pipelines fixed along a wall with clamps", "width": 1200, "height": 900 },
+    "featured": true,
+    "sample": true
+  }
+]

@@ -12,11 +12,15 @@ import { join } from "node:path";
 
 import { z } from "zod";
 
-import { STATIC_ROUTES } from "../src/lib/routes";
+import { areaPath, serviceAreaPath, STATIC_ROUTES } from "../src/lib/routes";
 import {
+  areasSchema,
   faqsSchema,
-  gallerySchema,
   legalSchema,
+  processSchema,
+  projectsSchema,
+  ratesSchema,
+  trustBadgesSchema,
   servicesSchema,
   siteSchema,
   statsSchema,
@@ -57,8 +61,12 @@ const services = load("data/services.json", servicesSchema);
 const team = load("data/team.json", teamSchema);
 const testimonials = load("data/testimonials.json", testimonialsSchema);
 const faqs = load("data/faqs.json", faqsSchema);
-const gallery = load("data/gallery.json", gallerySchema);
 const stats = load("data/stats.json", statsSchema);
+const areas = load("data/areas.json", areasSchema);
+const projects = load("data/projects.json", projectsSchema);
+const badges = load("data/trust-badges.json", trustBadgesSchema);
+const process_ = load("data/process.json", processSchema);
+const rates = load("data/rates.json", ratesSchema);
 
 function duplicates(values: string[]): string[] {
   return [...new Set(values.filter((v, i) => values.indexOf(v) !== i))];
@@ -71,7 +79,10 @@ function checkImage(file: string, image: ImageData | undefined) {
   }
 }
 
-if (site && legal && services && team && testimonials && faqs && gallery && stats) {
+if (
+  site && legal && services && team && testimonials && faqs && stats &&
+  areas && projects && badges && process_ && rates
+) {
   const live = !site.demoBadge.enabled;
 
   // Slugs and uniqueness
@@ -81,8 +92,49 @@ if (site && legal && services && team && testimonials && faqs && gallery && stat
   for (const slug of duplicates(legal.pages.map((p) => p.slug))) {
     errors.push(`content/legal.json: duplicate slug "${slug}"`);
   }
-  for (const src of duplicates(gallery.map((g) => g.src))) {
-    warnings.push(`data/gallery.json: image used twice "${src}"`);
+  for (const slug of duplicates(areas.map((a) => a.slug))) {
+    errors.push(`data/areas.json: duplicate slug "${slug}"`);
+  }
+  for (const slug of duplicates(projects.map((p) => p.slug))) {
+    errors.push(`data/projects.json: duplicate slug "${slug}"`);
+  }
+
+  // Cross-references between data files
+  const serviceSlugs = new Set(services.map((s) => s.slug));
+  const areaSlugs = new Set(areas.map((a) => a.slug));
+  const ref = (file: string, kind: "service" | "area", value: string | undefined) => {
+    if (value === undefined) return;
+    const known = kind === "service" ? serviceSlugs : areaSlugs;
+    if (!known.has(value)) errors.push(`${file}: unknown ${kind} slug "${value}"`);
+  };
+  areas.forEach((a) => a.nearby.forEach((n) => {
+    ref(`data/areas.json (${a.slug}).nearby`, "area", n);
+    if (n === a.slug) errors.push(`data/areas.json (${a.slug}): lists itself as nearby`);
+  }));
+  projects.forEach((p) => {
+    ref(`data/projects.json (${p.slug})`, "service", p.service);
+    ref(`data/projects.json (${p.slug})`, "area", p.area);
+  });
+  testimonials.forEach((t) => {
+    ref(`data/testimonials.json (${t.name})`, "service", t.service);
+    ref(`data/testimonials.json (${t.name})`, "area", t.area);
+  });
+  faqs.forEach((f) => f.services?.forEach((s) => ref(`data/faqs.json ("${f.question}")`, "service", s)));
+
+  // Rates: every rate points at a service; every service should have a rate
+  for (const r of rates.services) {
+    ref("data/rates.json services", "service", r.service);
+    if (!(r.minQty <= r.defaultQty && r.defaultQty <= r.maxQty)) {
+      errors.push(`data/rates.json (${r.service}): needs minQty <= defaultQty <= maxQty`);
+    }
+  }
+  for (const s of services) {
+    if (!rates.services.some((r) => r.service === s.slug)) {
+      warnings.push(`data/services.json (${s.slug}): no entry in data/rates.json, so it is not in the estimate calculator`);
+    }
+  }
+  for (const id of duplicates([...rates.urgency, ...rates.property, ...rates.addOns].map((o) => o.id))) {
+    errors.push(`data/rates.json: duplicate option id "${id}"`);
   }
   for (const q of duplicates(faqs.map((f) => f.question))) {
     errors.push(`data/faqs.json: duplicate question "${q}"`);
@@ -93,6 +145,8 @@ if (site && legal && services && team && testimonials && faqs && gallery && stat
   const knownRoutes = new Set<string>([
     ...STATIC_ROUTES,
     ...services.map((s) => `/services/${s.slug}`),
+    ...areas.map((a) => areaPath(a.slug)),
+    ...services.flatMap((s) => areas.map((a) => serviceAreaPath(s.slug, a.slug))),
     ...enabledLegal.map((p) => `/legal/${p.slug}`),
   ]);
   const normalize = (href: string) => {
@@ -107,8 +161,9 @@ if (site && legal && services && team && testimonials && faqs && gallery && stat
     ...(site.pages.home.hero.secondaryCta
       ? [["pages.home.hero.secondaryCta", site.pages.home.hero.secondaryCta.href] as const]
       : []),
-    ["pages.home.cta.primary", site.pages.home.cta.primary.href] as const,
-    ...(site.pages.home.cta.secondary ? [["pages.home.cta.secondary", site.pages.home.cta.secondary.href] as const] : []),
+    ["blocks.cta.primary", site.blocks.cta.primary.href] as const,
+    ...(site.blocks.cta.secondary ? [["blocks.cta.secondary", site.blocks.cta.secondary.href] as const] : []),
+    ...(site.pages.reviews.writeReview ? [["pages.reviews.writeReview", site.pages.reviews.writeReview.href] as const] : []),
   ];
   for (const [where, href] of links) {
     if (href.startsWith("/") && !knownRoutes.has(normalize(href))) {
@@ -151,11 +206,13 @@ if (site && legal && services && team && testimonials && faqs && gallery && stat
 
   // Images exist in /public
   checkImage("content/site.json business.logo", site.business.logo);
-  checkImage("content/site.json pages.home.hero.image", site.pages.home.hero.image);
   checkImage("content/site.json pages.about.story.image", site.pages.about.story.image);
   services.forEach((s) => checkImage(`data/services.json (${s.slug})`, s.image));
   team.forEach((t) => checkImage(`data/team.json (${t.name})`, t.image));
-  gallery.forEach((g) => checkImage("data/gallery.json", g));
+  projects.forEach((p) => {
+    checkImage(`data/projects.json (${p.slug}).before`, p.before);
+    checkImage(`data/projects.json (${p.slug}).after`, p.after);
+  });
 
   // Opening hours sanity (closing after midnight, e.g. 18:00-02:00, is allowed but flagged)
   site.contact.hours.forEach((h, i) => {
@@ -183,11 +240,13 @@ if (site && legal && services && team && testimonials && faqs && gallery && stat
     ...testimonials.filter((t) => t.sample).map((t) => `testimonial "${t.name}"`),
     ...team.filter((t) => t.sample).map((t) => `team member "${t.name}"`),
     ...stats.filter((s) => s.sample).map((s) => `stat "${s.label}"`),
+    ...projects.filter((p) => p.sample).map((p) => `project "${p.title}"`),
   ];
   const placeholders = [
     site.url.includes("example.com") && "url uses example.com",
     site.contact.email.endsWith("@example.com") && "contact.email uses example.com",
     site.contact.phone.includes("98765 43210") && "contact.phone is the sample number",
+    JSON.stringify(site).includes("919876543210") && "a link still uses the sample number (tel:/WhatsApp)",
   ].filter(Boolean) as string[];
 
   if (live) {

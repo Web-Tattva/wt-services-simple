@@ -2,85 +2,181 @@
   "url": "https://example.com",
   "locale": "en-IN",
   "business": {
-    "name": "Sample Business",
-    "legalName": "Sample Business Private Limited",
-    "tagline": "Reliable local service, done right.",
-    "description": "Sample Business is a trusted local service provider in Pune. We help families and businesses with friendly, on-time and fairly priced service.",
-    "category": "general",
-    "foundedYear": 2015,
+    "name": "FlowFix Plumbing",
+    "legalName": "FlowFix Plumbing Services (Sample)",
+    "tagline": "Pune's on-time plumbers. Upfront prices, 90-day warranty.",
+    "description": "FlowFix Plumbing is a fictional demo business: a team of verified plumbers serving Kothrud, Baner, Aundh, Wakad, Hinjewadi, Viman Nagar, Kharadi and Hadapsar in Pune for leaks, drains, bathroom fittings, tank cleaning and pipeline work.",
+    "category": "plumber",
+    "foundedYear": 2014,
     "priceRange": "₹₹"
   },
   "contact": {
     "phone": "+91 98765 43210",
     "whatsapp": "919876543210",
-    "whatsappMessage": "Hi {name}, I found you on your website and would like to know more.",
-    "email": "hello@example.com",
+    "whatsappMessage": "Hi {name}, I need a plumber. Can you send someone today?",
+    "email": "help@example.com",
     "address": {
-      "street": "Office 101, Sample Plaza, FC Road",
-      "locality": "Shivajinagar",
+      "street": "Shop 4, Sai Krupa Complex, Paud Road",
+      "locality": "Kothrud",
       "city": "Pune",
       "region": "Maharashtra",
-      "postalCode": "411005",
+      "postalCode": "411038",
       "country": "India",
       "countryCode": "IN"
     },
     "geo": {
-      "lat": 18.5308,
-      "lng": 73.8475
+      "lat": 18.5074,
+      "lng": 73.8077
     },
     "hours": [
-      { "days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "09:30", "closes": "19:00" },
-      { "days": ["Sa"], "opens": "10:00", "closes": "16:00" }
+      {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa"
+        ],
+        "opens": "08:00",
+        "closes": "21:00"
+      },
+      {
+        "days": [
+          "Su"
+        ],
+        "opens": "09:00",
+        "closes": "14:00"
+      }
     ],
-    "hoursNote": "Closed on Sundays and public holidays."
+    "hoursNote": "Emergency plumbers are on call 24x7, including Sundays and public holidays."
   },
   "social": [
-    { "platform": "facebook", "url": "https://www.facebook.com/", "label": "Facebook" },
-    { "platform": "instagram", "url": "https://www.instagram.com/", "label": "Instagram" },
-    { "platform": "youtube", "url": "https://www.youtube.com/", "label": "YouTube" },
-    { "platform": "linkedin", "url": "https://www.linkedin.com/", "label": "LinkedIn" }
+    {
+      "platform": "facebook",
+      "url": "https://www.facebook.com/",
+      "label": "Facebook"
+    },
+    {
+      "platform": "instagram",
+      "url": "https://www.instagram.com/",
+      "label": "Instagram"
+    },
+    {
+      "platform": "google",
+      "url": "https://www.google.com/maps",
+      "label": "Google reviews"
+    }
   ],
-  "youtube": {
-    "channelUrl": "https://www.youtube.com/",
-    "featuredVideoId": "aqz-KE-bpKQ",
-    "featuredVideoTitle": "A short look at how we work"
-  },
+  "youtube": {},
   "nav": {
     "main": [
-      { "label": "Home", "href": "/" },
-      { "label": "About", "href": "/about" },
-      { "label": "Services", "href": "/services" },
-      { "label": "Gallery", "href": "/gallery" },
-      { "label": "FAQ", "href": "/faq" },
-      { "label": "Contact", "href": "/contact" }
+      {
+        "label": "Services",
+        "href": "/services"
+      },
+      {
+        "label": "Areas",
+        "href": "/areas"
+      },
+      {
+        "label": "Projects",
+        "href": "/projects"
+      },
+      {
+        "label": "Reviews",
+        "href": "/reviews"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
     ],
-    "cta": { "label": "Book a visit", "href": "/contact" }
+    "cta": {
+      "label": "Get a quote",
+      "href": "/quote"
+    }
   },
   "footer": {
-    "about": "Friendly, reliable local service in Pune since 2015. Call or WhatsApp us any working day.",
+    "about": "Verified plumbers for homes, societies and offices across Pune since 2014. Upfront prices and a 90-day warranty on every repair.",
     "columns": [
       {
-        "title": "Explore",
+        "title": "Services",
         "links": [
-          { "label": "About us", "href": "/about" },
-          { "label": "Services", "href": "/services" },
-          { "label": "Gallery", "href": "/gallery" },
-          { "label": "FAQ", "href": "/faq" },
-          { "label": "Contact", "href": "/contact" }
+          {
+            "label": "Leak repair",
+            "href": "/services/leak-repair"
+          },
+          {
+            "label": "Drain unblocking",
+            "href": "/services/drain-cleaning"
+          },
+          {
+            "label": "Bathroom fitting",
+            "href": "/services/bathroom-fitting"
+          },
+          {
+            "label": "Water tank cleaning",
+            "href": "/services/water-tank-cleaning"
+          },
+          {
+            "label": "All services",
+            "href": "/services"
+          }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          {
+            "label": "About us",
+            "href": "/about"
+          },
+          {
+            "label": "Areas we serve",
+            "href": "/areas"
+          },
+          {
+            "label": "Projects",
+            "href": "/projects"
+          },
+          {
+            "label": "Reviews",
+            "href": "/reviews"
+          },
+          {
+            "label": "Get a quote",
+            "href": "/quote"
+          }
         ]
       }
     ],
-    "copyright": "© {year} {name}. All rights reserved."
+    "copyright": "© {year} {name}. Demo business, all details are fictional."
   },
   "seo": {
-    "titleTemplate": "%s | Sample Business",
-    "defaultTitle": "Sample Business | Reliable local service in Pune",
-    "description": "Sample Business offers reliable, fairly priced local services in Pune. Call or WhatsApp to book a visit.",
-    "keywords": ["local service Pune", "Sample Business", "Pune"],
+    "titleTemplate": "%s | FlowFix Plumbing",
+    "defaultTitle": "FlowFix Plumbing | 24x7 plumber in Pune",
+    "description": "Verified plumbers in Pune for leaks, blocked drains, bathroom fitting and tank cleaning. Instant price estimate, 60-minute emergency visits, 90-day warranty.",
+    "keywords": [
+      "plumber in Pune",
+      "plumbing services Pune",
+      "leak repair Pune",
+      "drain cleaning Pune",
+      "water tank cleaning Pune",
+      "emergency plumber Pune"
+    ],
     "noindex": true
   },
   "compliance": {
-    "cookieNotice": true,
+    "cookieNotice": false,
     "legalPages": {
       "privacy": true,
       "terms": true,
@@ -88,17 +184,35 @@
       "shipping": false
     },
     "legalLastUpdated": "2026-12-01",
-    "jurisdiction": "Pune, Maharashtra"
+    "jurisdiction": "Pune, Maharashtra",
+    "disclaimerGate": {
+      "enabled": false,
+      "title": "Disclaimer",
+      "paragraphs": [
+        "As per the rules of the Bar Council of India, advocates are not permitted to solicit work or advertise. By clicking \"I agree\", you confirm that you are seeking information about us of your own accord and that there has been no solicitation, advertisement or inducement from us or any of our members.",
+        "The information on this website is for general information only and is not legal advice. Using this site does not create a lawyer-client relationship."
+      ],
+      "acceptLabel": "I agree",
+      "declineLabel": "Leave site",
+      "declineHref": "https://www.google.com"
+    }
   },
   "features": {
     "lite": false,
     "smoothScroll": false,
     "whatsappButton": true,
     "mobileCallBar": true,
-    "themeToggle": true
+    "themeToggle": false,
+    "emergencyBar": true
   },
   "theme": {
-    "defaultMode": "light"
+    "defaultMode": "light",
+    "colorPreset": "blue"
+  },
+  "emergency": {
+    "label": "24x7 emergency",
+    "message": "Burst pipe or overflowing drain? A plumber can reach you in about 60 minutes.",
+    "callLabel": "Call now"
   },
   "demoBadge": {
     "enabled": true,
@@ -108,146 +222,342 @@
   "forms": {
     "endpoint": ""
   },
+  "blocks": {
+    "trustBadges": {
+      "title": "Why Pune trusts FlowFix"
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "Every plumbing job, one call",
+      "subtitle": "Clear starting prices for every service. Pick one to see what is included."
+    },
+    "process": {
+      "eyebrow": "How it works",
+      "title": "From call to fixed in four steps",
+      "subtitle": "No surprises on the bill, no mess left behind."
+    },
+    "estimate": {
+      "eyebrow": "Instant estimate",
+      "title": "What will it cost?",
+      "subtitle": "Pick the job and see a price range from our rate card in seconds."
+    },
+    "beforeAfter": {
+      "eyebrow": "Our work",
+      "title": "Before and after",
+      "subtitle": "Drag the slider to compare. Real-style jobs from across Pune."
+    },
+    "stats": {
+      "title": "FlowFix in numbers"
+    },
+    "reviews": {
+      "eyebrow": "Reviews",
+      "title": "What customers say",
+      "subtitle": "Rated 4.8 out of 5 by homes and societies across Pune."
+    },
+    "serviceAreas": {
+      "eyebrow": "Areas we serve",
+      "title": "Plumbers near you in Pune",
+      "subtitle": "Teams based in west and east Pune, so help is never far."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions, answered"
+    },
+    "team": {
+      "eyebrow": "Team",
+      "title": "The people you will meet"
+    },
+    "cta": {
+      "title": "Need a plumber today?",
+      "subtitle": "Call or WhatsApp now. Same-day slots open until 8 pm, emergencies 24x7.",
+      "primary": {
+        "label": "Call now",
+        "href": "tel:+919876543210"
+      },
+      "secondary": {
+        "label": "Get a free quote",
+        "href": "/quote"
+      }
+    }
+  },
   "pages": {
     "home": {
       "seo": {
-        "title": "Reliable local service in Pune",
-        "description": "Sample Business offers reliable, fairly priced local services in Pune. Call or WhatsApp to book a visit."
+        "title": "24x7 plumber in Pune with instant estimates",
+        "description": "Leaks, blocked drains, bathroom fittings and tank cleaning in Pune. See an instant price, book a verified plumber, 90-day warranty."
       },
+      "sections": [
+        "hero",
+        "trustBadges",
+        "services",
+        "process",
+        "beforeAfter",
+        "stats",
+        "reviews",
+        "serviceAreas",
+        "faq",
+        "cta"
+      ],
       "hero": {
-        "eyebrow": "Serving Pune since 2015",
-        "title": "Reliable local service, done right the first time",
-        "subtitle": "Friendly experts, honest prices and on-time visits. Tell us what you need and we will take it from there.",
-        "primaryCta": { "label": "Book a visit", "href": "/contact" },
-        "secondaryCta": { "label": "Our services", "href": "/services" },
-        "highlights": ["Same-week appointments", "Transparent pricing", "Trained, verified staff"],
-        "image": {
-          "src": "/images/placeholder-hero.webp",
-          "alt": "Illustration of our team at work",
-          "width": 1200,
-          "height": 900
-        }
-      },
-      "services": {
-        "eyebrow": "What we do",
-        "title": "Services built around you",
-        "subtitle": "Pick a service to see what is included, or message us for something custom."
-      },
-      "stats": {
-        "title": "Trusted by our neighbours"
-      },
-      "testimonials": {
-        "eyebrow": "Reviews",
-        "title": "What our customers say"
-      },
-      "video": {
-        "eyebrow": "Watch",
-        "title": "See how we work",
-        "subtitle": "A two-minute look behind the scenes."
-      },
-      "faq": {
-        "eyebrow": "FAQ",
-        "title": "Questions, answered"
-      },
-      "cta": {
-        "title": "Ready when you are",
-        "subtitle": "Call, WhatsApp or send a message. We usually reply within an hour on working days.",
-        "primary": { "label": "Contact us", "href": "/contact" },
-        "secondary": { "label": "View services", "href": "/services" }
+        "eyebrow": "Serving Pune since 2014",
+        "title": "Plumber in Pune, at your door in 60 minutes",
+        "subtitle": "Leaks, blocked drains, bathroom fittings and tank cleaning. Upfront prices, verified plumbers and a 90-day warranty.",
+        "phoneLabel": "Call now, 24x7",
+        "primaryCta": {
+          "label": "Call now",
+          "href": "tel:+919876543210"
+        },
+        "secondaryCta": {
+          "label": "Get a free quote",
+          "href": "/quote"
+        },
+        "highlights": [
+          "Price before work starts",
+          "Police-verified plumbers",
+          "90-day warranty"
+        ],
+        "showEstimate": true
       }
     },
     "about": {
       "seo": {
-        "title": "About us",
-        "description": "Meet the team behind Sample Business and learn how we work."
+        "title": "About FlowFix Plumbing",
+        "description": "A Pune plumbing team built on turning up on time, quoting upfront and fixing it properly. Meet the people behind FlowFix."
       },
       "header": {
-        "title": "About Sample Business",
-        "subtitle": "A small, local team that cares about doing the job properly."
+        "title": "About FlowFix Plumbing",
+        "subtitle": "Plumbers who turn up on time, tell you the price first and leave your home clean."
       },
+      "sections": [
+        "story",
+        "values",
+        "stats",
+        "team",
+        "trustBadges",
+        "cta"
+      ],
       "story": {
-        "title": "Our story",
+        "title": "From one scooter to 40 plumbers",
         "paragraphs": [
-          "We started in 2015 with one simple promise: turn up on time, explain things clearly and charge a fair price.",
-          "Today our team serves hundreds of homes and businesses across Pune, and most of our new customers come from word of mouth."
+          "Sanjay Jadhav started FlowFix in 2014 after 13 years with a Pune builder. He kept hearing the same complaints: plumbers who did not show up, bills that doubled and leaks that came back.",
+          "So he built a team around three promises: arrive in the slot we give, quote before touching anything, and guarantee the work. Today 40 trained plumbers work from our Kothrud and Kharadi bases.",
+          "Note: FlowFix Plumbing is a fictional business used to demonstrate this website template."
         ],
         "image": {
-          "src": "/images/placeholder-about.webp",
-          "alt": "Our team in the office",
+          "src": "/images/about-team.webp",
+          "alt": "Plumbing service van parked outside an apartment building",
           "width": 1200,
           "height": 900
         }
       },
       "values": {
-        "eyebrow": "How we work",
+        "eyebrow": "Our promises",
         "title": "What you can expect",
         "items": [
-          { "icon": "clock", "title": "On time", "description": "We confirm a time slot and keep it." },
-          { "icon": "shield-check", "title": "Honest pricing", "description": "Clear quotes before any work starts." },
-          { "icon": "smile", "title": "Friendly team", "description": "Trained, verified and polite staff." }
+          {
+            "icon": "clock",
+            "title": "On time",
+            "description": "We give a one-hour slot and call ahead if traffic gets in the way."
+          },
+          {
+            "icon": "indian-rupee",
+            "title": "Price first",
+            "description": "A fixed quote on site before any work. No extras without your OK."
+          },
+          {
+            "icon": "shield-check",
+            "title": "Guaranteed",
+            "description": "90 days on repairs, one year on pipeline work. Same problem, free fix."
+          }
         ]
-      },
-      "team": {
-        "eyebrow": "Team",
-        "title": "The people you will meet"
-      },
-      "stats": {
-        "title": "In numbers"
       }
     },
     "services": {
       "seo": {
-        "title": "Services",
-        "description": "Explore the services offered by Sample Business in Pune."
+        "title": "Plumbing services and prices",
+        "description": "Leak repair, drain unblocking, bathroom fitting, toilet repair, tank cleaning, geyser and CPVC pipeline work in Pune, with starting prices."
       },
       "header": {
-        "title": "Our services",
-        "subtitle": "Everything we offer, with clear pricing and no surprises."
+        "title": "Plumbing services",
+        "subtitle": "Clear starting prices for every job. Parts at MRP, labour quoted upfront."
       },
+      "sections": [
+        "services",
+        "estimate",
+        "process",
+        "faq",
+        "cta"
+      ],
       "detail": {
+        "sections": [
+          "detail",
+          "estimate",
+          "beforeAfter",
+          "process",
+          "reviews",
+          "faq",
+          "areaLinks",
+          "cta"
+        ],
         "featuresTitle": "What is included",
-        "ctaTitle": "Interested in this service?",
-        "ctaSubtitle": "Call or WhatsApp us and we will help you book a convenient slot."
+        "priceTitle": "Starting price",
+        "priceNote": "Labour only. Parts charged at MRP. Fixed quote on site before work starts.",
+        "ctaTitle": "Book this service",
+        "ctaSubtitle": "Call or WhatsApp and we will confirm a slot within minutes.",
+        "areaLinksTitle": "Available across Pune",
+        "areaLinksSubtitle": "Pick your area for local arrival times."
       }
     },
-    "gallery": {
+    "areas": {
       "seo": {
-        "title": "Gallery",
-        "description": "Photos of our recent work and our workplace."
+        "title": "Areas we serve in Pune",
+        "description": "FlowFix plumbers cover Kothrud, Baner, Aundh, Wakad, Hinjewadi, Viman Nagar, Kharadi and Hadapsar. See arrival times for your area."
       },
       "header": {
-        "title": "Gallery",
-        "subtitle": "A look at our recent work."
+        "title": "Areas we serve",
+        "subtitle": "Plumbers based in west and east Pune. Pick your area for arrival times and local reviews."
+      },
+      "sections": [
+        "areaIndex",
+        "trustBadges",
+        "reviews",
+        "cta"
+      ],
+      "detail": {
+        "sections": [
+          "areaIntro",
+          "areaServices",
+          "reviews",
+          "beforeAfter",
+          "nearbyAreas",
+          "cta"
+        ],
+        "seo": {
+          "title": "Plumber in {area}, Pune",
+          "description": "Verified plumbers in {area}, Pune. Typical arrival {responseTime}. Leaks, drains, bathroom fitting and tank cleaning with upfront prices."
+        },
+        "title": "Plumber in {area}",
+        "subtitle": "Verified plumbers in {area}, {city}. Typical arrival in {responseTime}.",
+        "intro": [
+          "FlowFix plumbers work in {area} every day, so most visits start within {responseTime} of your call. We know the older GI lines, society tanks and high-rise drainage stacks in the area.",
+          "Every job starts with a fixed quote and ends with a GST bill and a 90-day warranty."
+        ],
+        "servicesTitle": "Plumbing services in {area}",
+        "nearbyTitle": "Nearby areas"
+      },
+      "serviceArea": {
+        "sections": [
+          "serviceAreaIntro",
+          "estimate",
+          "process",
+          "reviews",
+          "nearbyAreas",
+          "cta"
+        ],
+        "seo": {
+          "title": "{service} in {area}, Pune",
+          "description": "{service} in {area}, Pune. {price}, typical arrival {responseTime}. Verified plumbers, upfront quote, 90-day warranty."
+        },
+        "title": "{service} in {area}",
+        "subtitle": "{price}. Typical arrival in {area}: {responseTime}.",
+        "intro": [
+          "{service} in {area}: our nearest plumber is usually {responseTime} away. Tell us the problem and see an instant estimate below.",
+          "You get a fixed quote on site before any work starts, and the job is covered by our warranty."
+        ],
+        "nearbyTitle": "{service} in nearby areas"
+      }
+    },
+    "projects": {
+      "seo": {
+        "title": "Before and after plumbing projects",
+        "description": "See before and after photos of leak repairs, bathroom refits, tank cleaning and pipeline replacements across Pune."
+      },
+      "header": {
+        "title": "Projects",
+        "subtitle": "Drag each slider to compare before and after."
+      },
+      "sections": [
+        "projectGrid",
+        "reviews",
+        "cta"
+      ]
+    },
+    "reviews": {
+      "seo": {
+        "title": "Customer reviews",
+        "description": "Reviews of FlowFix Plumbing from homes, societies and offices across Pune."
+      },
+      "header": {
+        "title": "Customer reviews",
+        "subtitle": "Honest feedback from customers across Pune."
+      },
+      "sections": [
+        "reviewSummary",
+        "reviewList",
+        "cta"
+      ],
+      "writeReview": {
+        "label": "Review us on Google",
+        "href": "https://www.google.com/maps"
       }
     },
     "faq": {
       "seo": {
-        "title": "Frequently asked questions",
-        "description": "Answers to common questions about our services, pricing and bookings."
+        "title": "Plumbing FAQ",
+        "description": "Answers about prices, visit charges, warranty, emergency visits and payment for FlowFix Plumbing in Pune."
       },
       "header": {
         "title": "Frequently asked questions",
         "subtitle": "Cannot find your answer? Call or WhatsApp us."
-      }
+      },
+      "sections": [
+        "faqList",
+        "cta"
+      ]
+    },
+    "quote": {
+      "seo": {
+        "title": "Get a free plumbing quote",
+        "description": "Get an instant plumbing estimate and book a verified plumber in Pune in four quick steps."
+      },
+      "header": {
+        "title": "Get a free quote",
+        "subtitle": "Four quick steps. See your estimate as you go."
+      },
+      "sections": [
+        "quoteForm",
+        "trustBadges",
+        "process"
+      ],
+      "form": {
+        "title": "Tell us about the job"
+      },
+      "asideTitle": "Your estimate",
+      "asideNote": "We confirm a fixed price on site before any work starts. Parts are extra at MRP."
     },
     "contact": {
       "seo": {
-        "title": "Contact us",
-        "description": "Call, WhatsApp, email or visit Sample Business in Pune."
+        "title": "Contact FlowFix Plumbing",
+        "description": "Call, WhatsApp, email or visit FlowFix Plumbing on Paud Road, Kothrud, Pune. Open 8 am to 9 pm, emergencies 24x7."
       },
       "header": {
         "title": "Contact us",
-        "subtitle": "We usually reply within an hour on working days."
+        "subtitle": "Call or WhatsApp for the fastest reply. Emergencies 24x7."
       },
+      "sections": [
+        "contactMain",
+        "map",
+        "serviceAreas"
+      ],
       "form": {
         "title": "Send us a message",
-        "subtitle": "Share a few details and we will get back to you."
+        "subtitle": "For non-urgent jobs and questions. We reply within an hour, 8 am to 9 pm."
       },
       "info": {
         "title": "Reach us directly"
       },
       "map": {
-        "title": "Find us"
+        "title": "Find our Kothrud office"
       }
     }
   },
@@ -306,21 +616,21 @@
         "phone": "Phone number",
         "email": "Email",
         "service": "Service",
-        "message": "How can we help?",
+        "message": "Describe the problem",
         "consent": "I agree to be contacted about my enquiry and accept the privacy policy."
       },
       "placeholders": {
         "name": "Full name",
         "phone": "+91 98765 43210",
         "email": "you@example.com",
-        "message": "Tell us a little about what you need"
+        "message": "For example: kitchen sink leaking from below since yesterday"
       },
       "optional": "optional",
-      "selectService": "Not sure yet",
+      "selectService": "Not sure",
       "submit": "Send message",
       "submitting": "Sending…",
       "successTitle": "Thank you!",
-      "successMessage": "Your message has been received. We will get back to you shortly.",
+      "successMessage": "Thanks, your message has reached us. We reply within an hour between 8 am and 9 pm.",
       "errorMessage": "Something went wrong. Please try again, or call or WhatsApp us.",
       "errors": {
         "required": "This field is required.",
@@ -345,6 +655,81 @@
       "title": "Page not found",
       "message": "The page you are looking for does not exist or has moved.",
       "cta": "Back to home"
+    },
+    "estimate": {
+      "service": "Job",
+      "quantity": "How many?",
+      "decrease": "Fewer",
+      "increase": "More",
+      "urgency": "When",
+      "property": "Property",
+      "addOns": "Extras",
+      "result": "Estimated cost",
+      "visitCharge": "Visit charge {amount} is waived when you book the job.",
+      "note": "Labour estimate. Parts extra at MRP. Final price confirmed on site.",
+      "book": "Book at this price"
+    },
+    "slider": {
+      "label": "Drag to compare before and after",
+      "before": "Before",
+      "after": "After"
+    },
+    "projects": {
+      "duration": "Time",
+      "cost": "Cost",
+      "location": "Area",
+      "service": "Service"
+    },
+    "reviews": {
+      "average": "Average rating",
+      "basedOn": "Based on {count} reviews",
+      "starRow": "{count} star",
+      "service": "Service"
+    },
+    "areas": {
+      "responseTime": "Typical arrival",
+      "pincode": "PIN",
+      "viewArea": "Plumbers in {area}",
+      "mapTitle": "Map of the areas we serve",
+      "youAreHere": "Our office"
+    },
+    "quote": {
+      "steps": [
+        "Job",
+        "Location",
+        "Contact",
+        "Review"
+      ],
+      "stepOf": "Step {current} of {total}",
+      "next": "Continue",
+      "back": "Back",
+      "submit": "Send request",
+      "submitting": "Sending…",
+      "edit": "Edit",
+      "labels": {
+        "area": "Area",
+        "address": "Address",
+        "date": "Preferred date",
+        "timeSlot": "Preferred time",
+        "notes": "Anything else we should know?"
+      },
+      "placeholders": {
+        "address": "Flat, building, street",
+        "notes": "Optional: describe the problem, add landmarks or gate instructions"
+      },
+      "selectArea": "Select your area",
+      "timeSlots": [
+        "8 am – 11 am",
+        "11 am – 2 pm",
+        "2 pm – 5 pm",
+        "5 pm – 9 pm"
+      ],
+      "reviewTitle": "Check your request",
+      "estimateTitle": "Estimate",
+      "successTitle": "Request received",
+      "successMessage": "Thanks {name}. Your reference is {reference}. We will call you within 15 minutes to confirm the slot.",
+      "referenceLabel": "Reference",
+      "startOver": "Start a new request"
     }
   }
 }
