@@ -32,13 +32,16 @@ export function HeroSection({ hero, phone, telHref, externalLabel, aside }: Hero
           </Heading>
           <p className="max-w-xl text-base text-muted-foreground sm:text-xl">{hero.subtitle}</p>
 
-          <a href={telHref} className="group flex items-center gap-3 rounded-xl py-1">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <a
+            href={telHref}
+            className="group flex items-center gap-3 rounded-xl py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-105">
               <Icon name="phone-call" className="size-6" />
             </span>
             <span className="flex flex-col">
               <span className="text-sm text-muted-foreground">{hero.phoneLabel}</span>
-              <span className="font-heading text-2xl font-extrabold tracking-tight group-hover:text-primary sm:text-3xl">
+              <span className="font-heading text-2xl font-extrabold tracking-tight transition-colors group-hover:text-primary sm:text-3xl">
                 {phone}
               </span>
             </span>

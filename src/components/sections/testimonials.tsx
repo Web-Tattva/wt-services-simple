@@ -15,7 +15,7 @@ export function Testimonials({ testimonials, sampleLabel, serviceNames }: Testim
     <Grid cols={3}>
       {testimonials.map((t, i) => (
         <Reveal key={`${t.name}-${i}`} className="h-full">
-          <Card className="h-full gap-4 p-6">
+          <Card className="h-full gap-4 p-6 transition-colors hover:border-primary/25">
             <figure className="flex h-full flex-col gap-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex gap-0.5 text-highlight" role="img" aria-label={`${t.rating}/5`}>

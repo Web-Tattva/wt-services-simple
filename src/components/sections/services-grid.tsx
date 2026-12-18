@@ -18,12 +18,15 @@ export function ServicesGrid({ services, learnMoreLabel, headingLevel = 3, hrefF
     <Grid cols={3}>
       {services.map((service) => (
         <Reveal key={service.slug} className="h-full">
-          <Card className="group relative h-full gap-4 p-6 transition-shadow hover:shadow-lg">
+          <Card className="group relative h-full gap-4 p-6 transition-[box-shadow,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg">
             <span className="flex size-12 items-center justify-center rounded-lg bg-accent text-primary">
               <Icon name={service.icon} className="size-6" />
             </span>
             <Title className="font-heading text-lg font-semibold">
-              <Link href={hrefFor(service.slug)} className="after:absolute after:inset-0 after:rounded-xl">
+              <Link
+                href={hrefFor(service.slug)}
+                className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-offset-2"
+              >
                 {service.title}
               </Link>
             </Title>
